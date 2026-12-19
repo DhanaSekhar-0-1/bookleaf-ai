@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookLeaf • Enquiry workflow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#163e38;font:15px/1.45 "Segoe UI",Arial,sans-serif}button,select{font:inherit;color:inherit;cursor:pointer}button,select,.card{border:1px solid #d8dfd9;border-radius:12px;background:white}button:hover,select:hover{border-color:#128270}button:focus-visible,select:focus-visible{outline:3px solid #db9b48}nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding:15px 4%;background:white;border-bottom:1px solid #dde4dc}nav strong{font: bold 25px Georgia;letter-spacing:-1px}nav .row{gap:10px}nav span{border-left:1px solid #ccd6ce;padding-left:15px;margin-left:8px;color:#61736f}nav button,a{padding:8px 14px;border-radius:8px;text-decoration:none;color:inherit;font-size:14px}a:hover{text-decoration:underline}svg{flex-shrink:0}main{width:min(94%,1550px);margin:auto}header{padding:25px 0 20px}h1,h2,p{margin:0}h1{font:normal clamp(32px,3.15vw,52px)/1.2 Georgia;letter-spacing:-1.5px}p,small{color:#576e69}header p{margin-top:6px}#play{background:#155948;color:white;padding:12px 22px;border:none;white-space:nowrap;font-weight:600}#play:hover{background:#0a4037}#map{position:relative;display:grid;grid-template-columns:1.04fr 1fr 1.13fr 1fr 1.13fr;gap:3.7%;background:radial-gradient(#cfdad4 0.7px,transparent .8px) 0 0/15px 15px,#edf1eb;border:1px solid #d8e0d7;border-radius:20px;padding:22px 2% 26px}#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.col{min-width:0;position:relative;display:flex;flex-direction:column}.stack{display:flex;flex-direction:column;justify-content:space-evenly;gap:11px;flex:1}.label{font-size:11px;color:#4a6660;font-weight:700;letter-spacing:1.35px;text-transform:uppercase;margin:0 0 16px}.label b{color:#168273;margin-right:5px}.node{display:block;position:relative;padding:13px 12px;text-align:left;width:100%;box-shadow:0 2px 3px #163e3806;transition:box-shadow .2s}.node strong{display:block;font-size:clamp(14px,1.1vw,18px);line-height:1.25}.node small{display:block;font-size:13px;line-height:1.35;margin-top:4px}.choice{display:flex;align-items:center;gap:10px;min-height:69px}.icon{width:32px;height:32px;display:grid;place-items:center;background:var(--bg,#e8f3ef);color:var(--ink,#167a67);border-radius:9px;flex-shrink:0}.choice[aria-pressed=true],.card.on{border-color:#16816a;box-shadow:0 0 0 2px #14836324;background:#fafffc}.choice[aria-pressed=true]:after{content:"";position:absolute;right:-5px;top:calc(50% - 5px);background:#16816a;width:10px;height:10px;border-radius:50%}.entry{min-height:85px}.tag{display:block;color:#ae4a32;font-size:11px;letter-spacing:1px;font-weight:700;margin-bottom:7px}.engine{background:#123f38;color:white;border:0;padding:20px 16px;border-radius:16px;box-shadow:0 8px 20px #153d3820}.engine h2{font:25px Georgia;margin:10px 0 6px}.engine small{color:#c3dcd4}.engine .icon{background:#296052;color:#d4f4d4;width:40px;height:40px}.step{border-top:1px solid #ffffff30;padding-top:13px;margin-top:14px;font-weight:600;font-size:14px}.step small{font-weight:400}.result{min-height:86px}.result strong{display:flex;align-items:center;gap:7px}.result .icon{width:24px;height:24px;border-radius:6px}.result small{min-height:34px}.muted{color:#657974;background:#f7f9f6}.highlight{outline:4px solid #e4aa52;outline-offset:3px}.demo{background:white;margin-top:16px;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:20px;border-radius:16px;border:1px solid #dce3dc;padding:20px 24px}.demo>div+div{border-left:1px solid #dfE6de;padding-left:24px}.demo .label{margin-bottom:8px}.quote{font:21px/1.35 Georgia}.demo p{font-size:14px}footer{padding:16px 0;color:#5a726b;font-size:13px;flex-wrap:wrap}footer i{display:inline-block;width:23px;border-top:3px solid #16816a;vertical-align:middle;margin-right:7px}dialog{border:none;border-radius:18px;padding:28px;max-width:min(520px,94%);color:inherit}dialog::backdrop{background:#123f3877}dialog p{margin:14px 0}dialog button{padding:8px 16px}.num{font-size:12px;background:#e7f3ed;color:#15654e;padding:4px 8px;border-radius:7px}#extra{border-style:dashed}#wires path[class]{fill:none;stroke-linecap:round}#wires .lit{stroke:#147b65;stroke-width:2.6}#wires .off{stroke:#afc1b9;stroke-width:1.4;stroke-dasharray:4 5}.mobile{display:none}
+@media(max-width:1150px){.choice{gap:6px;padding:11px 8px}.node small{font-size:12px}.choice .icon{width:25px;height:28px}.label{letter-spacing:.7px}.node strong{font-size:14px}#map{gap:3%}.engine{padding:14px 11px}}
+@media(max-width:940px){#map{display:block;padding:18px}#wires,nav span,nav a{display:none}.col+.col:before{content:"↓";text-align:center;font-size:25px;color:#16816a;margin:10px}.stack{display:grid;grid-template-columns:1fr 1fr}.engine{grid-column:1/-1}.demo{grid-template-columns:1fr}.demo>div+div{padding:12px 0 0;border:0;border-top:1px solid #ddd}header{flex-wrap:wrap}.label{margin-bottom:8px}.mobile{display:block}.entry:not(.on){display:none}.entry.on{grid-column:1/-1}nav{flex-wrap:wrap}.node small{font-size:13px}}
+@media(max-width:480px){.stack{gap:7px}.choice .icon{display:none}.node{padding:11px 8px}.result strong{flex-wrap:wrap}.result .icon{display:none}.demo{padding:16px}nav strong{font-size:22px}}
+@media print{#play,nav button,nav a{display:none}body{print-color-adjust:exact}#map{break-inside:avoid}}
+@media(min-width:941px) and (max-height:890px){nav{padding:7px 4%}header{padding:10px 0}h1{font-size:32px}.choice{min-height:56px;padding:8px}.stack{gap:7px}#map{padding:14px 2%}.demo{margin-top:10px;padding:12px 18px}.result{padding:9px;min-height:73px}.label{margin-bottom:8px}footer{padding:8px 0}}</style>
+<nav><div class="row"><svg width="38" height="37" viewBox="0 0 40 40"><path d="M2 14Q12 13 19 21V36Q10 28 2 30M38 14Q28 13 21 21V36Q30 28 38 30" fill="#165848"/><path d="M19 18Q15 5 32 2Q33 15 19 18" fill="#90ae62"/></svg><strong>BookLeaf</strong><span>Publishing automation</span></div><div class="row"><a href="http://localhost:8000/author" target="_blank">Author portal ↗</a><a href="http://localhost:5678/" target="_blank">n8n ↗</a><button id="more">How it works</button></div></nav>
+<main><header><div><h1>From enquiry to follow-up</h1><p>Choose a channel and an intent to see the reply, records and team alerts.</p></div><button id="play">▶ &nbsp; Trace this enquiry</button></header>
+<div id="map"><svg id="wires" aria-hidden="true"></svg></div>
+<div class="demo" aria-live="polite"><div><div class="label">Example enquiry</div><div class="quote" id="question"></div></div><div><div class="label" id="channel"></div><p id="explain"></p></div><div><div class="label">Next action</div><p id="action"></p></div></div>
+<footer><div><i></i>Selected path &nbsp; · &nbsp; Dashed lines show alternatives</div><div id="progress">Interactive example · No live data or messages</div></footer>
+</main>
+<dialog id="info"><h2>How BookLeaf works</h2><div id="details"></div><button onclick="document.getElementById('info').close()">Close</button></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const icons={
+book:'M3 4h5q4 0 4 4v13q0-4-4-4H3z M21 4h-5q-4 0-4 4v13q0-4 4-4h5z',
+mail:'M2 5h20v14H2z M2 6l10 8 10-8',
+chat:'M3 3h18v14H9l-6 4z M7 8h10M7 12h6',
+code:'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18',
+plus:'M12 4v16M4 12h16',
+cpu:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
+user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21v-2q0-5 8-5t8 5v2',
+alert:'M12 2L1 21h22z M12 9v5m0 3v.3',
+question:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M9 9a3 3 0 1 1 4 3q-1 .3-1 2m0 3v.2',
+db:'M3 6a9 3 0 1 0 18 0 9 3 0 1 0-18 0M3 6v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',
+bell:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4z M10 21h4',
+clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',
+send:'M2 10L22 2l-8 20-3-9zM11 13L22 2'};
+function icon(k,c=''){return '<span class="icon" style="'+c+'"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg></span>'}
+const src=[['book','Author portal','Submission form',0],['mail','Gmail','Labelled inbox',1],['chat','Gradio','Internal web chat',2],['code','External form','Trusted webhook',0],['code','Direct API','Server integration',2]];
+const routes=[['n8n · 01','Lead intake','Webhook → FastAPI'],['n8n · 02','Gmail intake','Poll every minute'],['Direct','FastAPI','Authenticated POST']];
+const types=[['book','FAQ','Saved answer','How much does publishing cost?','Contacted'],['user','LeadQualify','Potential author','I have a manuscript ready.','Qualified'],['alert','Escalate','Human support','I need a refund and want to speak to a manager.','Escalated'],['question','Unknown','Other enquiries','Can a cloud play chess?','Contacted']];
+const copy=['The portal validates the form, stores the manuscript locally and passes a one-time reference to n8n. The message drives routing.','Workflow 2 checks new BookLeaf-Intake mail, verifies the sender and prepares a reply in the original thread. Unsafe messages go to review.','Gradio sends the message directly to FastAPI. The internal chat shows the intent, reply source and processing times.','A trusted server adapter verifies the sender and forwards name, email, message and optional phone to the n8n webhook.','An authenticated service can post directly to /webhook/incoming. It receives JSON and handles delivery to its own users.'];
+const colors=['','--bg:#e4efff;--ink:#336497','--bg:#fce6dc;--ink:#b14223','--bg:#efe8fb;--ink:#7549a0'];
+let source=0,intent=1,timer,playing=false;
+function choice(id,d,c=''){return '<button id="'+id+'" class="node choice">'+icon(d[0],c)+'<span><strong>'+d[1]+'</strong><small>'+d[2]+'</small></span></button>'}
+function col(n,name,content){$('map').insertAdjacentHTML('beforeend','<div class="col"><div class="label"><b>0'+n+'</b> '+name+'</div><div class="stack">'+content+'</div></div>')}
+col(1,'Input',src.map((v,i)=>choice('s'+i,v)).join('')+choice('extra',['plus','Other channels','Planned adapters']));
+col(2,'Entry point',routes.map((v,i)=>'<div id="r'+i+'" class="node card entry"><span class="tag">'+v[0]+'</span><strong>'+v[1]+'</strong><small>'+v[2]+'</small></div>').join(''));
+col(3,'Processing','<div id="engine" class="node engine">'+icon('cpu')+'<h2>BookLeaf API</h2><small>Python · FastAPI</small><div class="step">1 &nbsp; Identify author<small>Find or create a lead by email in Airtable.</small></div><div class="step">2 &nbsp; Route enquiry<small>Escalation words → FAQ → MiniLM → Mistral fallback.</small></div><div class="step">3 &nbsp; Prepare reply<small id="method"></small></div></div>');
+col(4,'Intent',types.map((v,i)=>choice('t'+i,v,colors[i])).join(''));
+col(5,'Outcomes',[['send','Response'],['db','Airtable + Sheets'],['bell','Team alert'],['clock','Daily reminders']].map((v,i)=>'<div id="o'+i+'" class="node card result"><strong>'+icon(v[0])+v[1]+'</strong><small id="out'+i+'"></small></div>').join(''));
+function draw(){
+ const svg=$('wires'),box=svg.getBoundingClientRect();if(!box.width)return;
+ let paths='';
+ function wire(a,b,lit){
+ const u=$(a).getBoundingClientRect(),v=$(b).getBoundingClientRect(),x=u.right-box.left,y=u.top+u.height/2-box.top,X=v.left-box.left,Y=v.top+v.height/2-box.top,h=(x+X)/2;
+ paths+='<path class="'+(lit?'lit':'off')+'" d="M'+x+' '+y+' C'+h+' '+y+' '+h+' '+Y+' '+(X-5)+' '+Y+'"/><path fill="'+(lit?'#147b65':'#afc1b9')+'" d="M'+(X-7)+' '+(Y-4)+'l7 4-7 4Z"/>'}
+ src.forEach((v,i)=>{if(i!==source)wire('s'+i,'r'+v[3],false)});wire('s'+source,'r'+src[source][3],true);
+ routes.forEach((v,i)=>wire('r'+i,'engine',i===src[source][3]));
+ types.forEach((v,i)=>{if(i!==intent)wire('engine','t'+i,false)});wire('engine','t'+intent,true);
+ for(let i=0;i<4;i++)if(i<2||intent===1||intent===2)wire('t'+intent,'o'+i,true);
+ svg.innerHTML=paths
+}
+function render(){
+ stop();const task=intent===1||intent===2;
+ src.forEach((v,i)=>$('s'+i).setAttribute('aria-pressed',source===i));
+ types.forEach((v,i)=>$('t'+i).setAttribute('aria-pressed',intent===i));
+ routes.forEach((v,i)=>$('r'+i).classList.toggle('on',src[source][3]===i));
+ $('method').textContent=['Saved price FAQ · 0 ms reply generation','Local Mistral 7B via Ollama','Fixed acknowledgement · 0 ms reply generation',source===1?'Safe clarification after model call':'Local Mistral 7B via Ollama'][intent];
+ $('out0').textContent=['Portal reply + Gmail receipt with reference','Gmail thread reply after checks','Chat reply + timing metrics','JSON to form adapter','JSON to calling service'][source];
+ $('out1').textContent=types[intent][4]+' · Conversation logged, then Sheets sync';
+ $('out2').textContent=task?(intent===1?'Slack · Sales Team · Call tomorrow':'Slack · Customer Support Team · Follow-up today'):'No new task or Slack alert';
+ $('out3').textContent=task?'n8n 03 · 9 AM IST · Open tasks in Slack digest':'No task added to the daily digest';
+ for(let i=0;i<4;i++)$('o'+i).classList.toggle('muted',i>=2&&!task);
+ $('channel').textContent=src[source][1]+' · '+types[intent][1];
+ $('question').textContent='“'+types[intent][3]+'”';$('explain').textContent=copy[source];
+ $('action').textContent=['Return the stored pricing answer. An existing higher lead status is preserved.','Sales calls by 11:59 PM IST tomorrow. Open calls appear in the digest when due within 24 hours or overdue.','Support follows up by 11:59 PM IST today. The daily digest checks any tasks still open at 9 AM IST.','Ask for clarification. A new lead becomes Contacted without creating a task.'][intent];draw()
+}
+function stop(){clearInterval(timer);playing=false;document.querySelectorAll('.highlight').forEach(x=>x.classList.remove('highlight'));$('play').textContent='▶  Trace this enquiry';$('progress').textContent='Interactive example · No live data or messages'}
+src.forEach((v,i)=>$('s'+i).onclick=()=>{source=i;render()});types.forEach((v,i)=>$('t'+i).onclick=()=>{intent=i;render()});
+$('play').onclick=()=>{if(playing)return stop();playing=true;let i=0,steps=['s'+source,'r'+src[source][3],'engine','t'+intent,'o0','o1'];if(intent===1||intent===2)steps.push('o2','o3');$('play').textContent='■  Stop trace';
+ function next(){document.querySelectorAll('.highlight').forEach(x=>x.classList.remove('highlight'));if(i===steps.length)return stop();const item=$(steps[i++]);item.classList.add('highlight');$('progress').textContent='Step '+i+' of '+steps.length+' · Simulation';if(innerWidth<941)item.scrollIntoView({block:'center',behavior:'smooth'})}
+ next();timer=setInterval(next,1550)};
+function show(html){stop();$('details').innerHTML=html;$('info').showModal()}
+$('extra').onclick=()=>show('<p><b>Other channels are proposed integrations.</b> Google Forms, Microsoft Forms and Typeform could send validated submissions through an adapter to Workflow 1.</p><p>WhatsApp, Telegram and social channels would also need sender verification, email mapping and a reply connector. A file import would need its own batch handling.</p><p>Keep the webhook secret on the server. No new channel is connected by this diagram.</p>');
+$('more').onclick=()=>show('<p>Choose a source on the left and an intent on the right. The green arrows show one example. Trace highlights each part for a presentation. Outcomes can occur in parallel.</p><p><b>01 · Lead intake</b> accepts authenticated webhook submissions. <b>02 · Gmail</b> polls labelled mail every minute. Gradio and the direct API bypass both workflows.</p><p><b>03 · Daily reminders</b> runs independently at 9 AM India time. It reads open Call and Follow-up tasks in Airtable and sends one digest for overdue tasks and those due before 9 AM tomorrow. An empty digest is skipped.</p><p>Examples assume new leads and successful delivery. Actual routing varies. The portal Complaint category forces escalation. This page does not submit an enquiry.</p>');
+render();new ResizeObserver(draw).observe($('map'));window.addEventListener('resize',draw)
+</script></body></html>

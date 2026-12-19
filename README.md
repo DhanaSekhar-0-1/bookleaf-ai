@@ -6,6 +6,15 @@ BookLeaf accepts author submissions and publishing enquiries, answers common que
 
 ## Architecture
 
+[Interactive workflow diagram](docs/BookLeaf-Workflow.html) · [Recording guide](docs/BookLeaf-Recording.html) · [Full-size preview](docs/BookLeaf-Workflow.png)
+
+![BookLeaf workflow from author portal, email and web inputs through routing to responses, records and alerts](docs/BookLeaf-Workflow.png)
+
+GitHub displays the preview above. To run the interactive version, open `docs/BookLeaf-Workflow.html` in a browser after cloning or downloading the repository. The [recording guide](docs/BookLeaf-Recording.html) also embeds the diagram. Keep both HTML files in the same folder.
+
+Choose **Gmail → Escalate**, **Gradio → FAQ** or **Author portal → LeadQualify**, then select **Trace this enquiry**. The simulation works offline without creating records or sending notifications. The linked live applications require the local services.
+
+
 ```mermaid
 flowchart TD
     Author["Author portal · /author"] -->|Validate and store| Files[("Local manuscript and reference")]

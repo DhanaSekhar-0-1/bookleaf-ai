@@ -6,7 +6,7 @@ Run:
   python ui/app.py
   Open http://localhost:7860 — FastAPI must be running first.
 
-NOTE: Written for Gradio 4.x (gradio==4.36.1).
+NOTE: Written for Gradio 4.x (gradio==4.44.1).
 History format is list of [user_msg, bot_msg] pairs (tuples/lists),
 NOT the dict format used in Gradio 5+/6+.
 """
