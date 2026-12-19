@@ -1,0 +1,194 @@
+{
+  "id": "BookLeafGmail001",
+  "name": "BookLeaf | Gmail intake and replies",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Every minute",
+      "id": "37913378-f4fe-49ad-8de8-1415c10733df",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Check BookLeaf-Intake",
+      "id": "90c02e0e-4fa2-4117-baad-db9e2f9ec023",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/automation/mail/poll",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    },
+    {
+      "name": "Verify sender and generate reply",
+      "id": "16ce28ce-c534-4f1d-8974-3cb99e7e8701",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/automation/mail/prepare",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 840000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { id: $json.id } }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    },
+    {
+      "name": "Alert Slack on escalation",
+      "id": "eaaa75d8-ab11-4f79-a189-566d120fd937",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        820,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/automation/mail/notify",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 35000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { id: $json.id } }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    },
+    {
+      "name": "Reply in Gmail thread",
+      "id": "144c9f49-0934-4957-8ef0-e8f5dbae4b14",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/automation/mail/reply",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 90000
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { id: $json.id } }}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Check BookLeaf-Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check BookLeaf-Intake": {
+      "main": [
+        [
+          {
+            "node": "Verify sender and generate reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify sender and generate reply": {
+      "main": [
+        [
+          {
+            "node": "Alert Slack on escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Slack on escalation": {
+      "main": [
+        [
+          {
+            "node": "Reply in Gmail thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "versionId": "d6215abc-290f-44d5-9c79-4637d04415ec",
+  "pinData": {}
+}

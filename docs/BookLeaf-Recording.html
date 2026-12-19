@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BookLeaf | Recording guide</title>
+<style>
+body{margin:0;background:#f4f5ee;color:#173e36;font:17px/1.52 Segoe UI,Arial}main{max-width:1020px;margin:auto;padding:36px 5%}header,article{border-radius:18px;padding:24px 30px;background:white;margin-bottom:18px}header{background:#103e36;color:white}small{letter-spacing:2px;font-weight:700;color:#93dec1}h1,h2,p{margin:6px 0 12px}h1{font:42px Georgia}h2{font:29px Georgia}button,a{font:inherit;cursor:pointer;border:none;background:#dff3e6;color:#104739;border-radius:7px;text-decoration:none;padding:6px 12px;display:inline-block;margin:3px}button{text-align:left}button:hover,a:hover{background:#bce8cd}button:after{content:"  ⧉";color:#468472}button.ok:after{content:"  ✓ Copied"}aside{padding:12px;background:#fff1da;color:#75471a;border-radius:10px;margin:12px 0}section{border-top:1px solid #dbe5df;padding:14px 0}b{color:#12725a}code{overflow-wrap:anywhere}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}
+</style><main><header><small>BOOKLEAF  /  RECORDING GUIDE</small><h1>From author enquiry to follow-up</h1>
+<p>Start at the health dashboard. Show a saved answer, a generated reply and a human handoff. Then follow the records into the three automations.</p>
+<a href="http://localhost:8000/author" target="_blank" rel="noopener">Author Submission Portal</a><a href="http://localhost:7860" target="_blank" rel="noopener">Gradio · Internal testing</a><a href="http://127.0.0.1:8000/health" target="_blank">Health</a><a href="https://airtable.com/appJeeabebfb4NIp4" target="_blank">Airtable</a><a href="https://docs.google.com/spreadsheets/d/1MsDPP8KkzuhLhfQ-VCqTHTJAKWZkjTyE8P5IN3ssDK4/edit" target="_blank">Sheets</a></header>
+<article><h2>01 &nbsp; Test the Gradio web form</h2>
+<p>Click any green sample to copy. Replace Your Name and Your Email, paste the message and press Send. Refresh the form between people to clear chat history. Change the email suffix for a fresh take.</p>
+<aside>Use dummy records only. Live submissions write to Airtable and sync to Sheets. Each escalation can notify the real Slack channel. Hide personal records, credentials and notifications before recording.</aside>
+<div id="cases"></div>
+<details><summary>All ten escalation triggers — choose one for the video</summary><p>These whole words share one route, even inside a longer sentence. Escalation takes priority over FAQ. Even “not urgent” can match.</p><div id="alerts"></div></details>
+<p><b>Validation test</b> Leave email empty and press Send. The form asks for an email before calling the backend. Refresh before the next test.</p></article>
+<article><h2>02 &nbsp; Explain the evidence</h2>
+<p>“The form sends the enquiry directly to FastAPI. We look up the lead by email, check escalation words and saved answers, then use local semantic matching and Mistral if needed.”</p>
+<p>Search Airtable for the example email. Show Leads, Conversations and Tasks. In Sheets, show Dashboard, Leads, Conversations, Tasks and Escalations after the background refresh. Existing higher-priority statuses can persist.</p>
+<p>“ModelUsed names the configured model. LatencyMs measures only the reply generation call. A saved reply or handoff records zero. The user still waits for routing, network and storage.”</p></article>
+<article><h2>03 &nbsp; Show the three n8n workflows</h2>
+<section><b>Lead intake · webhook</b><p>The Gradio form bypasses n8n. To actually run this workflow, paste this command in CMD once. It creates a new Neha Iyer DEMO FAQ record. Show HTTP 200, the generated email, and source Webhook. Successful execution details may not be retained.</p><button>D:\bookleaf_ai\BookLeaf-Demo.cmd send</button></section>
+<section><b>Gmail · every minute</b><p>From a second account you control, email the connected mailbox. Check BookLeaf-Intake, then the reply thread and BookLeaf-Processed or BookLeaf-Review. If the label is missing, check the filter. The poll can take longer when generating text.</p>
+<button>[DEMO] Book publishing enquiry</button><br><button>I have a manuscript ready</button>
+<p>Optional complaint in a new thread. This can send an acknowledgement and a Slack alert.</p><button>[DEMO] Publishing complaint about my manuscript</button><br><button>I need a refund for my publishing package. This is a demonstration only.</button></section>
+<section><b>Daily Slack reminders · 9 AM IST</b><p>Use the manual preview branch for counts only. Open Call and Follow-up tasks before 9 AM are overdue. The next 24 hours include 9 AM today and exclude 9 AM tomorrow. The scheduled run sends one digest if there are matches.</p></section></article>
+</main><script>
+const samples=[
+['FAQ · saved answer','Ananya Rao','How much does publishing cost?','Contacted · 0 ms · no task. Also try “Do you provide an ISBN?” or “What royalties do authors get?”'],
+['LeadQualify · semantic match','Rohan Mehta','I have a manuscript ready','Qualified · Mistral generates a response · Call due tomorrow at 11:59 PM IST.'],
+['Unknown · model fallback','Kavya Nair','Can a cloud play chess?','Observed Unknown · Contacted · generated response · no task. Classification can vary.'],
+['Escalate · live Slack alert','Arjun Sharma','[DEMO] I need a refund for my publishing package.','Escalated · fixed acknowledgement · Follow-up due today at 11:59 PM IST. Verify Slack separately. No outgoing Gmail from this form.']];
+function add(parent,text){let b=document.createElement('button');b.textContent=text;parent.append(b)}
+samples.forEach(([title,name,msg,out],i)=>{let s=document.createElement('section');s.innerHTML='<b>'+title+'</b><p>'+out+'</p>';add(s,name+' DEMO');add(s,'video.'+name.split(' ')[0].toLowerCase()+'.'+(i+1)+'@example.com');s.append(document.createElement('br'));add(s,msg);document.querySelector('#cases').append(s)});
+for(const msg of ['This is urgent.','I have a complaint about my manuscript.','I need a refund.','I am angry about the delay.','I am disappointed with the cover.','Can a human help me?','Please connect me with a manager.','I may sue over this delay.','I need legal help with my contract.','I suspect fraud on my order.'])add(document.querySelector('#alerts'),'[DEMO] '+msg);
+document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.textContent);b.className='ok';setTimeout(()=>b.className='',1400)}catch{window.prompt('Copy this sample',b.textContent)}})
+</script></html>

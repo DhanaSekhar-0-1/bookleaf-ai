@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BookLeaf Publishing · Author submissions</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#193f36;font:16px/1.5 "Segoe UI",sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:24px 4%}header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d6d9ce}header strong{font: bold 29px Georgia;letter-spacing:-1px}header small{display:block;font:10px "Segoe UI";letter-spacing:4px;text-transform:uppercase}header span{font-size:14px}main{display:grid;grid-template-columns:36% 1fr;gap:6%;padding-top:42px}aside{align-self:start;position:sticky;top:32px}h1,h2,h3{font:normal 54px/1.08 Georgia;letter-spacing:-1.6px;margin:16px 0}h2{font-size:28px;letter-spacing:-.7px;margin:0 0 12px}h3{font-size:21px;letter-spacing:0}em{color:#a14a29}p{color:#52655d}aside svg{width:92%;max-width:350px}article{background:white;border:1px solid #e0e0d5;border-radius:16px;padding:clamp(20px,3vw,40px);box-shadow:0 10px 35px #25483109}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 24px}label{font-size:14px;font-weight:600;min-width:0}input,select,textarea{display:block;margin-top:6px;padding:12px;width:100%;border:1px solid #c8d3cc;border-radius:7px;background:#fff;font:16px "Segoe UI";color:#183b33}input:focus,textarea:focus,select:focus{outline:2px solid #49866b}textarea{resize:vertical}input[type=file]{background:#f6faf6;border:1px dashed #87a398}input[type=checkbox]{display:inline;width:16px;height:16px;accent-color:#205c49}button{background:#154e3e;border:0;border-radius:7px;color:white;padding:15px 22px;font:bold 16px "Segoe UI";width:100%;cursor:pointer}button:hover{background:#23745b}button:disabled{opacity:.65}hr{border:0;border-top:1px solid #e3e6dc;margin:28px 0}.wide{grid-column:1/-1}small,footer{font-size:13px;color:#54685f;font-weight:400}b{font: bold 12px "Segoe UI";letter-spacing:2px;color:#a14a29}#notice{color:#963812}#ref{display:block;background:#ebf4e9;font: bold 18px monospace;padding:16px;border-radius:8px;overflow-wrap:anywhere}#answer{white-space:pre-wrap;overflow-wrap:anywhere}footer{border:0}@media(max-width:780px){main{display:block;padding-top:10px}aside{position:static}aside svg{display:none}h1{font-size:38px}section{grid-template-columns:1fr}header span{font-size:12px}}
+</style></head>
+<body><header><strong>BookLeaf<small>Publishing</small></strong><span>Author submissions</span></header>
+<main><aside><b>FOR AUTHORS</b><h1>Tell us about <em>your book.</em></h1><p>Share a draft, ask about publishing or get help with an existing submission. We’ll give you a reference number to keep.</p>
+<svg viewBox="0 0 340 272" aria-hidden="true">
+<circle cx="162" cy="134" r="120" fill="#efe5cd"/><circle cx="220" cy="83" r="35" fill="#da8754"/>
+<path fill="#517867" d="M36 172Q89 105 178 168Q254 108 290 158L274 192H40"/>
+<path fill="#174d3e" d="M23 163L160 202L315 164L302 213L163 253L43 218Z"/>
+<path fill="#fffdf6" stroke="#976c48" d="M163 243Q122 203 47 209L30 152Q114 138 163 194Q212 145 311 151L296 204Q213 209 163 243Z"/>
+<g fill="none" stroke="#9c8154"><path d="M163 194V243M44 164Q115 155 153 199M49 175Q109 167 152 209M52 186Q112 181 149 217M177 198Q219 160 295 163M178 207Q224 172 292 174M178 216Q230 183 289 185"/></g>
+<path d="M163 197Q171 94 119 33" stroke="#194c3a" stroke-width="3" fill="none"/>
+<path fill="#245f49" d="M148 84Q85 69 82 35Q136 31 148 84M159 120Q158 62 200 44Q209 89 159 120M161 157Q110 147 99 98Q152 102 161 157M164 169Q180 118 231 123Q220 161 164 169"/>
+</svg></aside>
+<article><form id="entry"><h2>About you</h2><small>All fields are required unless marked optional.</small>
+<section><label class="wide">Full name<input name="name" autocomplete="name" required maxlength="80" placeholder="Your full name"></label>
+<label>Email address<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="22" placeholder="+91 98765 43210" required></label></section>
+<hr><h2>Your manuscript</h2><section>
+<label class="wide">Book title<input name="title" required maxlength="160" placeholder="A working title is fine"></label>
+<label>Genre<input name="genre" required maxlength="80" placeholder="Literary fiction"></label>
+<label>Language<input name="language" maxlength="45" required placeholder="English"></label>
+<label>Manuscript stage<select name="stage" required><option value="">Select stage</option><option>Planning</option><option>Draft</option><option>In revision</option><option>Completed</option></select></label>
+<label>Word count <small>optional</small><input type="number" name="words" min="1" max="9999999"></label>
+<label class="wide">Publishing budget <small>optional</small><input name="budget" maxlength="60" placeholder="Amount or range with currency"></label>
+<label class="wide">Manuscript <small>optional · PDF, DOCX or TXT up to 10 MB</small><input type="file" name="file" accept=".pdf,.docx,.txt"></label></section>
+<hr><h2>How can we help?</h2><section>
+<label class="wide">Enquiry category<select name="category" required><option>Publishing</option><option>Pricing</option><option>Rights and distribution</option><option>Complaint</option><option>Other</option></select></label>
+<label class="wide">Your message<textarea name="message" rows="4" maxlength="1800" placeholder="What would you like to know?" required></textarea></label>
+<label class="wide"><input type="checkbox" name="consent" value="yes" required> I can share this material and agree to be contacted about this enquiry.</label>
+<small class="wide">Files stay on this computer. Contact and book details go to our records. Team alerts may include your enquiry. We’ll email a receipt.</small></section>
+<button id="submit">Submit enquiry &nbsp; →</button><div id="notice" role="status"></div></form>
+<div id="done" hidden><b>SUBMISSION RECEIVED</b><h2>Thank you for sharing your work.</h2><p>Your submission reference</p><output id="ref"></output><p id="mail"></p><hr><h3>Automated response</h3><p id="answer"></p><small>Our automated response is for guidance. A receipt does not mean your manuscript has been accepted for publication.</small><hr><a href="/author">Start another enquiry</a></div>
+</article></main><footer>BookLeaf Publishing · Author portal</footer>
+<script>
+const el=id=>document.getElementById(id),form=el('entry'),nonce=crypto.randomUUID();
+form.onsubmit=async e=>{
+ e.preventDefault();const data=new FormData(form);data.set('nonce',nonce);
+ if(data.get('file').size>10485760){el('notice').textContent='File exceeds 10 MB.';return}
+ el('submit').disabled=true;el('notice').textContent='Processing your enquiry. Please keep this page open.';
+ try{
+ const res=await fetch('/author/submit',{method:'POST',body:data,headers:{'X-BookLeaf':'portal'}});
+ const out=await res.json();
+ if(!res.ok){el('notice').textContent=out.detail||'Please check the fields.';el('submit').disabled=res.status>=500||res.status===409;return}
+ form.hidden=true;el('done').hidden=false;el('ref').textContent=out.reference;el('answer').textContent=out.answer;
+ el('mail').textContent=out.confirmation?'A confirmation has been sent to your email.':'Email delivery was not confirmed. Please save your reference and do not resubmit.';
+ window.scrollTo(0,0);
+ }catch{el('notice').textContent='Connection interrupted. Retry here with the same details to check your receipt.';el('submit').disabled=false}
+};
+</script></body></html>

@@ -1,0 +1,169 @@
+{
+  "id": "BookLeafRemind01",
+  "name": "BookLeaf | Daily Slack reminders",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Preview counts only",
+      "id": "1832af2d-ea47-44ec-967b-4c2523286ab8",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "name": "Daily 09.00 IST",
+      "id": "99130cec-95e1-41b5-b344-31f6fdb6d5c3",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Daily delivery",
+      "id": "2a17d7fc-68c8-440d-8c3c-7eb2a5eb4a8b",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1303c42-b1d1-45ce-a845-2ebfa0899298",
+              "name": "mode",
+              "value": "daily",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Preview mode",
+      "id": "9ef3a62b-d7f5-4688-a4b4-35c2ddd8de28",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "776bc665-1082-47ad-9134-ad55e06d8fca",
+              "name": "mode",
+              "value": "preview",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Check Airtable and dispatch Slack digest",
+      "id": "1acb413a-a613-4a1d-ac96-353285ede812",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        120
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/automation/reminders",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { mode: $json.mode } }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 09.00 IST": {
+      "main": [
+        [
+          {
+            "node": "Daily delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview counts only": {
+      "main": [
+        [
+          {
+            "node": "Preview mode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily delivery": {
+      "main": [
+        [
+          {
+            "node": "Check Airtable and dispatch Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview mode": {
+      "main": [
+        [
+          {
+            "node": "Check Airtable and dispatch Slack digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "versionId": "9a86e562-4f2a-4586-952f-6013d79124c2",
+  "pinData": {}
+}

@@ -1,0 +1,117 @@
+{
+  "id": "BookLeafIntake01",
+  "name": "BookLeaf | Lead intake",
+  "active": false,
+  "nodes": [
+    {
+      "name": "BookLeaf intake",
+      "id": "b5079c99-5ba5-4e8a-959f-8c0e8d2f7cb4",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bookleaf-intake",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      },
+      "webhookId": "896d2f5d-4b5b-4c06-b14e-b31d94f5d037"
+    },
+    {
+      "name": "Classify and record",
+      "id": "9cd87bf0-721a-4247-9ebd-3f155465b312",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/webhook/n8n",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ { name: $json.body.name, email: $json.body.email, phone: $json.body.phone ?? \"\", message: $json.body.message, source: \"Webhook\" } }}",
+        "options": {
+          "timeout": 820000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BookLeafHeader01",
+          "name": "BookLeaf webhook secret"
+        }
+      }
+    },
+    {
+      "name": "Return pipeline result",
+      "id": "f6e71c14-80b5-4360-bd97-b2ef5e8d559c",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "BookLeaf intake": {
+      "main": [
+        [
+          {
+            "node": "Classify and record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify and record": {
+      "main": [
+        [
+          {
+            "node": "Return pipeline result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "versionId": "f17aecb8-b051-4cd3-b508-2bf90e00671b",
+  "pinData": {}
+}
