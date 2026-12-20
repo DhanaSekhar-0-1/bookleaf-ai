@@ -1,8 +1,26 @@
-# BookLeaf AI
+# BookLeaf AI | Author portal and publishing automation
 
-BookLeaf accepts author submissions and publishing enquiries, answers common questions, assigns sales calls and support follow-ups, and sends a daily Slack digest. FastAPI runs the business logic. n8n coordinates webhooks and schedules. Ollama runs the language model on the Windows host.
+**[Watch the project walkthrough on Loom](https://www.loom.com/share/46a0e4affb874da5b84784dea6728dcd)**
 
-**Already configured?** Run [the wake command](#start-and-stop), then open the [author portal](http://localhost:8000/author). For a first install, follow [Windows setup](#windows-setup). For development, see [Run all 88 tests](#run-all-88-tests).
+For HR and hiring teams, the video is the easiest way to review the project without installing any software. You can also [view the workflow diagram](docs/BookLeaf-Workflow.png).
+
+## What happens when an author gets in touch?
+
+BookLeaf AI helps a publishing team handle manuscript submissions and email enquiries. It answers routine questions, records each enquiry in Airtable and assigns follow-up work to the team.
+
+| Author request | How BookLeaf handles it |
+| --- | --- |
+| “I’d like to publish my manuscript.” | The portal validates the upload and stores the file locally. A one-time reference lets the workflow process the submission and arrange a sales follow-up. |
+| “How does publishing work?” | The system looks for a matching FAQ and returns a saved answer when available. |
+| “I need help with an existing issue.” | The system acknowledges the enquiry and creates a support follow-up. |
+
+Every morning at 9 AM IST, a Slack digest shows the team which tasks are still open. Google Sheets provides a separate reporting view.
+
+## Technical overview
+
+FastAPI handles routing and records. Three n8n workflows manage portal intake, Gmail and scheduled reminders. MiniLM matches questions to saved answers, and Mistral 7B runs locally through Ollama for lead qualification and fallback replies.
+
+[Windows setup](#windows-setup) · [Start and stop](#start-and-stop) · [Three n8n workflows](#three-n8n-workflows) · [Run all 88 tests](#run-all-88-tests) · [Code map](#code-map)
 
 ## Architecture
 
